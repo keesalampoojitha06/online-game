@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rail Rush — Train Racing</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">🚆</span><div><b>RAIL RUSH</b><small>ENDLESS TRAIN RUNNER</small></div></div>
+      <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">🔊 Sound: ON</button>
+    </header>
+
+    <section class="hud">
+      <div class="stat"><small>SCORE</small><strong id="score">00000</strong></div>
+      <div class="stat"><small>COINS</small><strong id="coins">0 🪙</strong></div>
+      <div class="stat"><small>BEST</small><strong id="best">00000</strong></div>
+      <div class="stat"><small>SPEED</small><strong id="speed">1x</strong></div>
+    </section>
+
+    <section class="game-wrap">
+      <div id="game" class="game">
+        <div class="sky">
+          <div class="sun"></div>
+          <div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div>
+          <div class="cloud c1">☁</div><div class="cloud c2">☁</div>
+          <div class="scenery left-scenery"><span>🌲</span><span>🏡</span><span>🌳</span><span>🌲</span></div>
+          <div class="scenery right-scenery"><span>🌳</span><span>🏢</span><span>🌲</span><span>🌳</span></div>
+        </div>
+        <div class="track">
+          <div class="rail rail-a"></div><div class="rail rail-b"></div>
+          <div class="sleepers"></div>
+          <div class="lane-line line-a"></div><div class="lane-line line-b"></div>
+          <div id="entities"></div>
+          <div id="player" class="train player" data-lane="1">
+            <div class="headlight"></div><div class="train-window"></div><div class="train-window second"></div>
+            <div class="train-front">🚆</div><div class="train-label">YOU</div>
+          </div>
+        </div>
+        <div class="ground-label">HILLSIDE EXPRESS • KEEP MOVING!</div>
+
+        <div id="startScreen" class="overlay">
+          <div class="panel">
+            <div class="big-icon">🚄</div><p class="eyebrow">WELCOME ABOARD</p>
+            <h1>RAIL <span>RUSH</span></h1>
+            <p class="sub">Dodge trains. Grab coins. Become a legend.</p>
+            <label for="difficulty">CHOOSE YOUR DIFFICULTY</label>
+            <select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+            <button id="startBtn" class="primary">▶ START GAME</button>
+            <p class="help">← → Change lane &nbsp; • &nbsp; ↑ Speed up &nbsp; • &nbsp; ↓ Slow down</p>
+          </div>
+        </div>
+
+        <div id="pauseScreen" class="overlay hidden">
+          <div class="panel"><div class="big-icon">⏸️</div><h2>GAME PAUSED</h2><p class="sub">Take a breather, driver.</p><button id="resumeBtn" class="primary">▶ RESUME</button></div>
+        </div>
+
+        <div id="overScreen" class="overlay hidden">
+          <div class="panel"><div class="big-icon">💥</div><p class="eyebrow">END OF THE LINE</p><h2>GAME OVER</h2>
+            <div class="result"><div><small>FINAL SCORE</small><b id="finalScore">0</b></div><div><small>COINS COLLECTED</small><b id="finalCoins">0 🪙</b></div></div>
+            <button id="againBtn" class="primary">↻ PLAY AGAIN</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="controls">
+      <button id="leftBtn" class="control-btn">←<small>LEFT</small></button>
+      <button id="pauseBtn" class="control-btn pause-control">Ⅱ<small>PAUSE</small></button>
+      <button id="rightBtn" class="control-btn">→<small>RIGHT</small></button>
+      <div class="speed-controls"><button id="slowerBtn">−</button><span>SPEED</span><button id="fasterBtn">+</button></div>
+    </nav>
+    <footer>Tip: Stay alert — the track gets faster as your score grows.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
